@@ -3,7 +3,7 @@
   "plugins": ["prettier-plugin-astro"],
   "overrides": [
     {
-      "files": [".zed/*.json"],
+      "files": [".zed/*.json", "tsconfig.json"],
       "options": {
         "parser": "jsonc"
       }
