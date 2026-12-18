@@ -22,3 +22,24 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 
 </CRITICAL_INSTRUCTION>
 <!-- BACKLOG.MD GUIDELINES END -->
+
+## Troubleshooting: `backlog` GLIBCXX error in sandboxed agents
+
+If `backlog` fails with an error like:
+
+```
+backlog: .../mistral-vibe/.../_internal/libstdc++.so.6: version `GLIBCXX_3.4.30' not found
+(required by /home/linuxbrew/.linuxbrew/opt/icu4c@79/lib/libicuuc.so.79)
+```
+
+the agent runtime has injected its own bundled `libstdc++.so.6` via `LD_LIBRARY_PATH`,
+which is older than the one Homebrew's ICU requires. Run `backlog` with that variable
+removed, e.g.:
+
+```bash
+env -u LD_LIBRARY_PATH backlog instructions overview
+```
+
+Prefix every `backlog` invocation this way when the error appears. A fully clean
+environment (`env -i HOME="$HOME" PATH="$PATH" backlog ...`) also works, but
+`env -u LD_LIBRARY_PATH` is simpler and preserves the rest of the environment.
