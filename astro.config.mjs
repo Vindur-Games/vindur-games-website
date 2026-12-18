@@ -29,6 +29,26 @@ export default defineConfig({
         },
       ],
 
+      sidebar: [
+        {
+          label: "Tools",
+          translations: { is: "Verkfæri" },
+          items: [{ autogenerate: { directory: "tools" } }],
+        },
+
+        {
+          label: "Games",
+          translations: { is: "Leikir" },
+          items: [{ autogenerate: { directory: "games" } }],
+        },
+
+        {
+          label: "Blog",
+          translations: { is: "Blogg" },
+          items: [{ autogenerate: { directory: "blog" } }],
+        },
+      ],
+
       components: {
         Footer: "./src/components/Footer.astro",
         Header: "./src/components/Header.astro",
