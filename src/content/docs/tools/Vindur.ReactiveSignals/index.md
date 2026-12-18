@@ -140,8 +140,8 @@ Console.WriteLine(fullName.Value); // Logs: "Computing full name..." then "Augus
 ### Dynamic Dependency Tracking
 
 Dependencies are tracked dynamically during each computation run. If your logic contains branches
-(`if`/`else` or ternary conditions), `Vindur.ReactiveSignals` only subscribes to signals that were actually
-read during the last evaluation:
+(`if`/`else` or ternary conditions), `Vindur.ReactiveSignals` only subscribes to signals that were
+actually read during the last evaluation:
 
 ```csharp
 var isCelsius = Signal.State(true);
